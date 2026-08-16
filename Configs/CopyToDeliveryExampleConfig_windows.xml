@@ -1,5 +1,6 @@
 <MainNode>
   <!-- <DeliveryPath path_type="absolute">C:\temp\CopyToDeliveryRepoGitHub\Delivery</DeliveryPath> -->
+  <!-- <DeliveryPath path_type="absolute">#DRIVE\temp\CopyToDeliveryRepoGitHub\Delivery</DeliveryPath> -->
   <!-- <DeliveryPath path_type="relative">\..\Delivery</DeliveryPath> -->
   <DeliveryPath path_type="relative">\Delivery</DeliveryPath>
   <DeliveryPathSubDirs>
@@ -8,6 +9,18 @@
   </DeliveryPathSubDirs>
   <DeleteIfExist>yes</DeleteIfExist>
   <CreateIfNotExist>yes</CreateIfNotExist>
+  <ConditionsForContinue>
+    <ConditionItemPath path_type="relative">\CopyToDeliveryExampleSource\exampledata.txt</ConditionItemPath>
+  </ConditionsForContinue>
+  <ReplaceConst>
+    <ConstItem xml_const="#VARIANT" value="var456"/>
+	<ConstItem xml_const="#DRIVE" value="C:"/>
+  </ReplaceConst>
+  <ReadReplaceConst>
+    <ConstItem xml_const="#MODEL_EDITION_1" regex="ModelEdition1\s*=\s*(\S+)" path_type="relative">\CopyToDeliveryExampleSource\exampledata.txt</ConstItem>
+  </ReadReplaceConst>
+
+
 
   <CopySet>
    <!-- Known attributes: -->
@@ -65,8 +78,12 @@
     </WhereTarget>
 
 
+    <!-- ************ Copy 1 specific file from specific path into root target folder Text Replace functionality -->
+    <WhereTarget  path_type="relative">
+      \
+      <WhatSourceItem path_type="relative">\CopyToDeliveryExampleSource\subModels\#MODEL_EDITION_1\#VARIANT.txt</WhatSourceItem>
+    </WhereTarget>
+
+
  </CopySet>
 </MainNode>
-
-
-
