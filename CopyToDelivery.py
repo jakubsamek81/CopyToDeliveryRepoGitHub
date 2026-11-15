@@ -85,9 +85,9 @@ def colect_copy_data(config_file_path):
             # replace all occurrences of the required string in string data read from config file
             # data = data.replace("#VARIANT", "var456")
             data = data.replace(replace_item_const, replace_item_value)
-	
-	# parse xml data
-	xml_obj = ET.fromstring(data)
+
+    # parse xml data
+    xml_obj = ET.fromstring(data)
     copy_data["main_node"] = xml_obj
 
     # gain and test target path
